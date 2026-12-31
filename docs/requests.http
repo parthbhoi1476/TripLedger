@@ -1,0 +1,55 @@
+# Open in IntelliJ's HTTP Client with TripLedger running.
+# Run these requests in order. The first one creates a new trip.
+@base = http://127.0.0.1:8080/api/trips
+
+### Create three members
+POST {{base}}
+Content-Type: application/json
+
+{"name":"Nashik robotics finals","members":["Asha","Jay","Nisha"]}
+
+> {%
+  client.global.set("trip", response.body.id);
+  client.test("New trip", () => client.assert(response.status === 201));
+%}
+
+### Asha pays ₹100 for the group. Repeat this request to test retry protection.
+POST {{base}}/{{trip}}/expenses
+Content-Type: application/json
+Idempotency-Key: 61932d10-a761-47c6-88c4-f701d2e81f9a
+
+{"label":"Auto to the venue","payer":"Asha","amountPaise":10000,"participants":["Nisha","Jay","Asha"]}
+
+> {%
+  client.test("One expense", () => client.assert(response.body.entries.length === 1));
+  client.test("Extra paisa follows trip order", () => client.assert(response.body.entries[0].shares.Asha === 3334));
+%}
+
+### Jay pays back ₹20
+POST {{base}}/{{trip}}/repayments
+Content-Type: application/json
+Idempotency-Key: 97c87ea6-12bc-4945-a8ac-559e328a8247
+
+{"from":"Jay","to":"Asha","amountPaise":2000}
+
+> {%
+  client.global.set("payment", response.body.entries[0].id);
+  client.test("Jay still owes ₹13.33", () => client.assert(response.body.ledger.balances.Jay === -1333));
+%}
+
+### Reject a second ₹20 repayment with a new key
+POST {{base}}/{{trip}}/repayments
+Content-Type: application/json
+Idempotency-Key: 840d3624-facf-4a33-a766-54bc19ba3452
+
+{"from":"Jay","to":"Asha","amountPaise":2000}
+
+> {%
+  client.test("Overpayment rejected", () => client.assert(response.status === 409));
+%}
+
+### Undo the most recent payment
+DELETE {{base}}/{{trip}}/entries/{{payment}}
+
+### View the recalculated ledger
+GET {{base}}/{{trip}}

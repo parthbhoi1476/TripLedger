@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173d37" />
+    <title>TripLedger · Shared expenses</title>
+    <link rel="icon" href="ticket.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand"><img src="ticket.svg" alt="" width="37" height="37" />TripLedger</div>
+        <select id="trips" aria-label="Switch trip"></select>
+        <button id="new" class="outline">+ New trip</button>
+      </nav>
+    </header>
+    <div class="wrap" id="status" role="alert">Loading your trips…</div>
+    <main class="wrap" hidden>
+      <section class="ticket">
+        <div class="destination">
+          <div class="eyebrow" id="group"></div>
+          <h1 id="name"></h1>
+          <div id="people"></div>
+        </div>
+        <div class="stub">
+          <div class="eyebrow">Total spent</div>
+          <strong id="total"></strong>
+          <button id="add">+ Add expense</button>
+        </div>
+      </section>
+      <div class="columns">
+        <section class="panel activity">
+          <div class="heading">
+            <h2>Trip activity</h2>
+            <button class="link" id="undo">Undo latest</button>
+          </div>
+          <div id="filters" role="group" aria-label="Filter activity">
+            <button aria-pressed="true">All</button>
+            <button aria-pressed="false">Expenses</button>
+            <button aria-pressed="false">Repayments</button>
+          </div>
+          <div id="history"></div>
+        </section>
+        <aside>
+          <section class="panel">
+            <div class="heading">
+              <h2>Settle up</h2>
+              <span id="count"></span>
+            </div>
+            <div id="transfers"></div>
+          </section>
+          <section class="panel">
+            <div class="heading"><h2>Balances</h2></div>
+            <div id="balances"></div>
+          </section>
+        </aside>
+      </div>
+      <footer>Local ledger · INR <button class="link" id="print">Print statement</button></footer>
+    </main>
+    <dialog id="editor" aria-labelledby="title">
+      <form>
+        <div class="heading">
+          <h2 id="title"></h2>
+          <button type="button" aria-label="Close" id="close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <button id="submit" type="submit"></button>
+      </form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 240">
+  <defs>
+    <linearGradient id="haze">
+      <stop stop-color="#d5eede"/><stop offset=".3" stop-color="#d5eede" stop-opacity="0"/>
+    </linearGradient>
+    <g id="tree"><path d="M0 0v-48" stroke="#20594c" stroke-width="3"/>
+      <path d="M0-8Q-22-16 0-72Q23-16 0-8" fill="#377966"/>
+      <path d="M0-8V-72Q23-16 0-8" fill="#226050"/></g>
+    <g id="tower"><path fill="#317460" d="M-10 0l5-78h10l5 78zM-10-67h20v5h-20zm1 21H9v5H-9zm-2 22h22v5h-22z"/>
+      <path stroke="#317460" stroke-width="2" d="M0-95v24"/><path fill="#317460" d="M-5-81Q0-92 5-81z"/></g>
+  </defs>
+  <circle cx="362" cy="115" r="79" fill="#ffb366"/>
+  <path fill="#fff6cd" d="M141 97h113q-3-7-20-7c-4-11-19-13-26-9-11-21-41-17-44 7q-16-4-23 9M423 109h99V93q-20-11-32 0-22-20-37 8-20-1-30 8M236 69h85q-3-5-18-5-8-8-18-4-19-22-32 4-12-1-17 5"/>
+  <path fill="none" stroke="#387668" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 6" d="M62 103C99 19 184-1 161 40s-71 1-15-14c47-13 58 43 118 3"/>
+  <path transform="translate(263 29) rotate(-24)" d="M0-2h11L5-14h4L21-2h9q9 2 0 4h-9L9 14H5l6-12H0l-5 5h-3l3-7-3-7h3z" fill="#114f43"/>
+  <path d="M0 207h70v-31h20v-15h14v18h24v-32h12v12h16v19h22v-19h10v-21h18v27h21v-19h9v-13h17v27h21v25h103v-40h50v16h27v-32h15v22h22v-13h21v-19h18v130H0" fill="#8ec7aa"/>
+  <path d="M0 203q34-30 80-14 24-17 55-9 59-45 115 3l174-4q24-31 61-8 14-32 41-22v91H0" fill="#599e83"/>
+  <g fill="#317460"><path d="M155 200v-39h7q-11-17 22-38 32 21 21 38h8v39z"/><path d="M182 115h3v13h-3z"/>
+    <use xlink:href="#tower" transform="translate(145 199) scale(.85)"/><use xlink:href="#tower" transform="translate(221 199) scale(.85)"/></g>
+  <g fill="#a8d5b0"><path d="M176 193v-17q8-13 16 0v17zM160 193v-13q5-9 10 0v13zm38 0v-13q5-9 10 0v13z"/></g>
+  <path d="M0 210q112-26 217-18t303-9v65H0" fill="#327c67"/>
+  <g transform="translate(333 0)">
+    <path fill="#104e46" fill-rule="evenodd" d="M-68 211v-30h7v-45h2V92h-7V81h17v-9h28v-7h42v7h28v9h17v11h-7v44h2v45h7v30zM-27 211h54v-53a27 27 0 0 0-54 0z"/>
+    <path d="M-50 136h-11v-20h122v20H50v45H34v-24a34 34 0 0 0-68 0v24h-16zM-58 96H58v15H-58zM-48 76h96v5h-96zM-61 85H61v4H-61zM-58 141h3v36h-3zm113 0h3v36h-3zM-61 186h30v14h-30zm92 0h30v14H31z" fill="#277261"/>
+    <path d="M-53 101h37m32 0h37M-63 207h33m60 0h33M0 158" stroke="#81b490" stroke-width="2"/>
+    <text x="0" y="106" font-size="8" font-family="serif" fill="#ffda8c" text-anchor="middle" letter-spacing="1.5">INDIA</text>
+  </g>
+  <g><use xlink:href="#tree" transform="translate(119 210) scale(.85)"/><use xlink:href="#tree" transform="translate(238 218) scale(1.05)"/><use xlink:href="#tree" transform="translate(255 212) scale(.7)"/><use xlink:href="#tree" transform="translate(420 211) scale(1.1)"/><use xlink:href="#tree" transform="translate(441 214) scale(1.5)"/><use xlink:href="#tree" transform="translate(460 206) scale(.9)"/></g>
+  <path d="M0 232q133-54 298-19h69q72-8 153-21v55H0" fill="#104e46"/>
+  <path fill="#f6ca7d" d="M321 207h24l56 33H265z"/>
+  <path stroke="#104e46" stroke-width="2" fill="none" stroke-linecap="round" d="M436 36q6-1 11 5 5-10 13-10m-2 27q6-1 10 4 4-8 11-8m-73-35q5-1 9 4 4-7 10-7"/>
+  <path d="M0 0h520v240H0z" fill="url(#haze)"/>
+</svg>
